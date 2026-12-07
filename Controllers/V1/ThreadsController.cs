@@ -17,17 +17,16 @@ namespace Blog.Controllers.V1
         }
 
         [HttpGet(RouteNames.Thread.List)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(IEnumerable<Thread>), StatusCodes.Status200OK)]
         [Produces(MediaTypeNames.Application.Json)]
-        public ActionResult<IEnumerable<Thread>> GetAll()
+        public ActionResult<IEnumerable<Thread>> List()
         {
             var threads = _service.List();
             return Ok(threads);
         }
 
         [HttpGet(RouteNames.Thread.Get)]
-        [ProducesResponseType(typeof(IEnumerable<Thread>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Thread), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Produces(MediaTypeNames.Application.Json)]
         public ActionResult<Thread> Get([FromRoute] Guid id)
