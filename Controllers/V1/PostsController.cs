@@ -5,6 +5,7 @@ using Blog.Model.Forum.Dto;
 using Blog.Services.Posts;
 using Blog.Services.Threads;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OData.Query;
 using System.Net.Mime;
 
 namespace Blog.Controllers.V1
@@ -19,6 +20,7 @@ namespace Blog.Controllers.V1
             _service = service;
         }
 
+        [EnableQuery]
         [HttpGet(RouteNames.Post.List)]
         [ProducesResponseType(typeof(IEnumerable<Post>), StatusCodes.Status200OK)]
         [Produces(MediaTypeNames.Application.Json)]

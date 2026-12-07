@@ -2,12 +2,23 @@
 using Blog.DataAccess.Dao;
 using Blog.Services.Posts;
 using Blog.Services.Threads;
+using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
 
 namespace Blog.AppConfig;
 
 public static class ServiceCollectionExtensions
 {
+    public static IServiceCollection AddBlogControllers(this IServiceCollection services)
+    {
+        services.AddControllers().AddOData((options, provider) =>
+        {
+            int top = 10;
+            options.EnableQueryFeatures(top);
+        });
+        return services;
+    }
+
     public static IServiceCollection AddServices(this IServiceCollection services)
     {
         services.AddScoped<IThreadService, ThreadService>();
