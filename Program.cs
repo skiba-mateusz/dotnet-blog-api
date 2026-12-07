@@ -9,6 +9,8 @@ builder.Services.AddDataAccess(builder.Configuration);
 
 var app = builder.Build();
 
+app.AddExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

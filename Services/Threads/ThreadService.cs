@@ -1,4 +1,5 @@
 ﻿using Blog.DataAccess.Dao;
+using Blog.Exceptions;
 using Blog.Model.Forum;
 using Blog.Model.Forum.Dto;
 using Thread = Blog.Model.Forum.Thread;
@@ -21,9 +22,9 @@ public class ThreadService : IThreadService
     public Thread Get(Guid id)
     {
         var thread = _dao.List().FirstOrDefault(t => t.Id == id);
-        if(thread == null)
+        if (thread == null)
         {
-            throw new Exception("Not found");
+            throw new NotFoundException("Thread not found");
         }
 
         return thread;
