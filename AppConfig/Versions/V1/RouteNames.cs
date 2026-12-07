@@ -11,5 +11,8 @@ public static class RouteNames
         public const string List = Prefix;
         public const string Get = Prefix + IdSelector;
         public const string Create = Prefix;
+        public const string Update = Prefix + IdSelector;
+        public const string Delete = Prefix + IdSelector;
+
     }
 }

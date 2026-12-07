@@ -37,11 +37,32 @@ namespace Blog.Controllers.V1
 
         [HttpPost(RouteNames.Thread.Create)]
         [ProducesResponseType(typeof(Thread), StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Produces(MediaTypeNames.Application.Json)]
         public async Task<ActionResult<Thread>> Create([FromBody] CreateThreadRequest request)
         {
-            var client = await _service.Create(request);
-            return CreatedAtAction(nameof(Get), new { id = client.Id }, client);
+            var thread = await _service.Create(request);
+            return CreatedAtAction(nameof(Get), new { id = thread.Id }, thread);
+        }
+
+        [HttpPut(RouteNames.Thread.Update)]
+        [ProducesResponseType(typeof(Thread), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [Produces(MediaTypeNames.Application.Json)]
+        public async Task<ActionResult<Thread>> Update([FromRoute] Guid id, [FromBody] UpdateThreadRequest request)
+        {
+            var thread = await _service.Update(id, request);
+            return Ok(thread);
+        }
+
+        [HttpDelete(RouteNames.Thread.Delete)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult> Delete([FromRoute] Guid id)
+        {
+            await _service.Delete(id);
+            return NoContent();
         }
     }
 }
