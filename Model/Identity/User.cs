@@ -1,4 +1,5 @@
-﻿using Thread = Blog.Model.Forum.Thread;
+﻿using Blog.Model.Forum;
+using Thread = Blog.Model.Forum.Thread;
 
 namespace Blog.Model.Identity;
 
@@ -11,4 +12,5 @@ public class User
     public DateTime? DeletedAt { get; set; }
     public DateTime CreatedAt { get; set; }
     public List<Thread>? Threads { get; set; }
+    public List<Post>? Posts { get; set; }
 }

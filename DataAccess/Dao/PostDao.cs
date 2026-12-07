@@ -1,0 +1,37 @@
+﻿using Blog.Model.Forum;
+using Microsoft.EntityFrameworkCore;
+using Thread = Blog.Model.Forum.Thread;
+
+namespace Blog.DataAccess.Dao;
+
+public class PostDao : IPostDao
+{
+    private readonly BlogDbContext _context;
+
+    public PostDao(BlogDbContext context)
+    {
+        _context = context;
+    }
+
+    public IQueryable<Post> List()
+    {
+        return GetDbSet();
+    }
+
+    public async Task Create(Post post)
+    {
+        GetDbSet().Add(post);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task Update(Post post)
+    {
+        GetDbSet().Update(post);
+        await _context.SaveChangesAsync();
+    }
+
+    private DbSet<Post> GetDbSet()
+    {
+        return _context.Posts;
+    }
+}

@@ -10,4 +10,5 @@ public class Thread
     public DateTime CreatedAt { get; set; }
     public Guid UserId { get; set; }
     public User? User { get; set; }
+    public List<Post>? Posts { get; set; }
 }

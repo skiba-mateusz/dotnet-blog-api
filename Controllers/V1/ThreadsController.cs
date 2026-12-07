@@ -1,6 +1,7 @@
 ﻿using Blog.AppConfig.Versions.V1;
 using Blog.Exceptions;
 using Blog.Model.Forum.Dto;
+using Blog.Services.Posts;
 using Blog.Services.Threads;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Mime;

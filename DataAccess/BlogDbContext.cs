@@ -7,8 +7,10 @@ namespace Blog.DataAccess;
 
 public class BlogDbContext : DbContext
 {
-    public DbSet<User> Users { get; set; } 
+    public DbSet<User> Users { get; set; }
     public DbSet<Thread> Threads { get; set; }
+
+    public DbSet<Post> Posts { get; set; }
 
     public BlogDbContext(DbContextOptions<BlogDbContext> opts): base(opts)
     {
@@ -19,6 +21,7 @@ public class BlogDbContext : DbContext
     {
         CreatingThreads(modelBuilder);
         CreatingUsers(modelBuilder);
+        CreatingPosts(modelBuilder);
     }
 
     private void CreatingUsers(ModelBuilder modelBuilder)
@@ -49,12 +52,38 @@ public class BlogDbContext : DbContext
         threadBuilder.Property(t => t.DeletedAt).HasPrecision(3);
 
         threadBuilder.HasOne(t => t.User)
-            .WithMany()
+            .WithMany(u => u.Threads)
             .HasForeignKey(t => t.UserId)
             .OnDelete(DeleteBehavior.Restrict);
 
         threadBuilder.HasIndex(t => t.UserId);
 
         threadBuilder.HasQueryFilter(t => t.DeletedAt == null);
+    }
+
+    private void CreatingPosts(ModelBuilder modelBuilder)
+    {
+        var postsBuilder = modelBuilder.Entity<Post>();
+
+        postsBuilder.HasKey(p => p.Id);
+
+        postsBuilder.Property(p => p.Content).IsRequired();
+        postsBuilder.Property(p => p.CreatedAt).HasPrecision(3).HasDefaultValueSql("SYSUTCDATETIME()");
+        postsBuilder.Property(p => p.DeletedAt).HasPrecision(3);
+
+        postsBuilder.HasOne(p => p.Thread)
+            .WithMany(t => t.Posts)
+            .HasForeignKey(p => p.ThreadId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        postsBuilder.HasOne(p => p.User)
+            .WithMany(u => u.Posts)
+            .HasForeignKey(p => p.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        postsBuilder.HasIndex(p => p.ThreadId);
+        postsBuilder.HasIndex(p => p.UserId);
+
+        postsBuilder.HasQueryFilter(p => p.DeletedAt == null);
     }
 }

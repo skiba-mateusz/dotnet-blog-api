@@ -22,6 +22,41 @@ namespace Blog.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Blog.Model.Forum.Post", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(3)
+                        .HasColumnType("datetime2(3)")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasPrecision(3)
+                        .HasColumnType("datetime2(3)");
+
+                    b.Property<Guid>("ThreadId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ThreadId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Posts");
+                });
+
             modelBuilder.Entity("Blog.Model.Forum.Thread", b =>
                 {
                     b.Property<Guid>("Id")
@@ -46,14 +81,9 @@ namespace Blog.Migrations
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("UserId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
 
                     b.HasIndex("UserId");
-
-                    b.HasIndex("UserId1");
 
                     b.ToTable("Threads");
                 });
@@ -97,23 +127,45 @@ namespace Blog.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("Blog.Model.Forum.Thread", b =>
+            modelBuilder.Entity("Blog.Model.Forum.Post", b =>
                 {
+                    b.HasOne("Blog.Model.Forum.Thread", "Thread")
+                        .WithMany("Posts")
+                        .HasForeignKey("ThreadId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Blog.Model.Identity.User", "User")
-                        .WithMany()
+                        .WithMany("Posts")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Blog.Model.Identity.User", null)
-                        .WithMany("Threads")
-                        .HasForeignKey("UserId1");
+                    b.Navigation("Thread");
 
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Blog.Model.Forum.Thread", b =>
+                {
+                    b.HasOne("Blog.Model.Identity.User", "User")
+                        .WithMany("Threads")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Blog.Model.Forum.Thread", b =>
+                {
+                    b.Navigation("Posts");
+                });
+
             modelBuilder.Entity("Blog.Model.Identity.User", b =>
                 {
+                    b.Navigation("Posts");
+
                     b.Navigation("Threads");
                 });
 #pragma warning restore 612, 618
