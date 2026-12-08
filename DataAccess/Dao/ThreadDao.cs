@@ -29,6 +29,11 @@ public class ThreadDao : IThreadDao
         await _context.SaveChangesAsync();
     }
 
+    public bool Exists(Guid id)
+    {
+        return GetDbSet().Any(t => t.Id == id);
+    }
+
     private DbSet<Thread> GetDbSet()
     {
         return _context.Threads;

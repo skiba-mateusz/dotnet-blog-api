@@ -84,6 +84,6 @@ public class BlogDbContext : DbContext
         postsBuilder.HasIndex(p => p.ThreadId);
         postsBuilder.HasIndex(p => p.UserId);
 
-        postsBuilder.HasQueryFilter(p => p.DeletedAt == null);
+        postsBuilder.HasQueryFilter(p => p.DeletedAt == null && p.Thread!.DeletedAt == null);
     }
 }

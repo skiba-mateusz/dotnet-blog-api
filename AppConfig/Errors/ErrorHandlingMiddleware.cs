@@ -3,7 +3,6 @@ using Microsoft.Extensions.Options;
 using Blog.AppConfig;
 using Blog.Exceptions;
 using System.Runtime.ExceptionServices;
-using Shop02.AppConfig;
 
 namespace Blog.AppConfig.Errors;
 
@@ -83,14 +82,7 @@ public class ErrorHandlingMiddleware
 
     internal async Task HandleErrorStatusCode(HttpContext context, ErrorContext errorContext)
     {
-        if (ShouldRenderJson(context.Request))
-        {
-            await RenderErrorInJson(context, errorContext);
-        }
-        else
-        {
-            await RenderErrorInHtml(context, errorContext);
-        }
+        await RenderErrorInJson(context, errorContext);
     }
 
     internal async Task HandleException(HttpContext context, ExceptionDispatchInfo edi)
@@ -131,17 +123,8 @@ public class ErrorHandlingMiddleware
         }
     }
 
-    internal bool ShouldRenderJson(HttpRequest request)
+    internal Task RenderErrorInJson(HttpContext context, ErrorContext errorContext)
     {
-        return request.IsAjaxRequest() ||
-            request.AcceptsJson() ||
-            _options.IsMappedJsonPath(request.Path);
-    }
-
-    internal async Task RenderErrorInJson(HttpContext context, ErrorContext errorContext)
-    {
-        context.Response.ContentType = HttpRequestExtensions.JsonMediaType.MediaType.ToString();
-
         var apiError = new ApiError
         {
             ActivityId = errorContext.ActivityId,
@@ -150,15 +133,7 @@ public class ErrorHandlingMiddleware
             Message = errorContext.UserErrorMessage,
             Timestamp = errorContext.TimeUtc
         };
-        await context.Response.WriteAsync(
-            System.Text.Json.JsonSerializer.Serialize(apiError));
-    }
-
-    internal async Task RenderErrorInHtml(HttpContext context, ErrorContext errorContext)
-    {
-        context.Response.ContentType = HttpRequestExtensions.TextHtmlMediaType.ToString();
-        var htmlString = $"<html><head><title>Error:{errorContext.UserErrorMessage}</title></head><body>{errorContext.StatusCodeDisplay}<br/>{errorContext.UserErrorMessage}</body></html>";
-        await context.Response.WriteAsync(htmlString);
+        return context.Response.WriteAsJsonAsync(apiError);
     }
 
     internal static int GetStatusCodeForException(ErrorHandlerOptions options, Exception exception)

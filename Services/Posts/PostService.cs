@@ -9,22 +9,26 @@ namespace Blog.Services.Threads;
 
 public class PostService : IPostService
 {
-    private readonly IPostDao _dao;
+    private readonly IPostDao _postDao;
+    private readonly IThreadDao _threadDao;
 
-    public PostService(IPostDao dao)
+
+    public PostService(IPostDao postDao, IThreadDao threadDao)
     {
-        _dao = dao;
+        _postDao = postDao;
+        _threadDao = threadDao;
     }
+
     public IQueryable<Post> List(Guid threadId)
     {
-        return _dao.List()
-                .Where(p => p.ThreadId == threadId && p.DeletedAt == null)
+        return _postDao.List()
+                .Where(p => p.ThreadId == threadId)
                 .OrderBy(p => p.CreatedAt);
     }
 
     public Post Get(Guid id)
     {
-        var post = _dao.List().FirstOrDefault(p => p.Id == id);
+        var post = _postDao.List().FirstOrDefault(p => p.Id == id);
         if (post == null)
         {
             throw new NotFoundException("Post not found");
@@ -36,6 +40,11 @@ public class PostService : IPostService
 
     public async Task<Post> Create(Guid threadId, CreatePostRequest request)
     {
+        if (!_threadDao.Exists(threadId))
+        {
+            throw new NotFoundException("Thread not found");
+        }
+
         var post = new Post
         {
             Id = Guid.NewGuid(),
@@ -46,7 +55,7 @@ public class PostService : IPostService
             ThreadId = threadId
         };
 
-        await _dao.Create(post);
+        await _postDao.Create(post);
 
         return post;
     }
@@ -56,7 +65,7 @@ public class PostService : IPostService
         var existing = Get(id);
         existing.Content = request.Content;
 
-        await _dao.Update(existing);
+        await _postDao.Update(existing);
 
         return existing;
     }
@@ -66,6 +75,6 @@ public class PostService : IPostService
         var existing = Get(id);
         existing.DeletedAt = DateTime.UtcNow;
 
-        await _dao.Update(existing);
+        await _postDao.Update(existing);
     }
 }
