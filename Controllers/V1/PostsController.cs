@@ -23,6 +23,7 @@ namespace Blog.Controllers.V1
         [EnableQuery]
         [HttpGet(RouteNames.Post.List)]
         [ProducesResponseType(typeof(IEnumerable<Post>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Produces(MediaTypeNames.Application.Json)]
         public ActionResult<IEnumerable<Post>> List([FromRoute] Guid threadId)
         {
