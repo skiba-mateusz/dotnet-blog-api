@@ -124,6 +124,29 @@ namespace Blog.Migrations
                     b.ToTable("Threads");
                 });
 
+            modelBuilder.Entity("Blog.Model.Identity.Role", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Roles");
+                });
+
             modelBuilder.Entity("Blog.Model.Identity.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -158,9 +181,25 @@ namespace Blog.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[DeletedAt] IS NULL");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Blog.Model.Identity.UserRole", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("UserRoles");
                 });
 
             modelBuilder.Entity("Blog.Model.Forum.Comment", b =>
@@ -212,6 +251,25 @@ namespace Blog.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Blog.Model.Identity.UserRole", b =>
+                {
+                    b.HasOne("Blog.Model.Identity.Role", "Role")
+                        .WithMany("UserRoles")
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Blog.Model.Identity.User", "User")
+                        .WithMany("UserRoles")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Blog.Model.Forum.Post", b =>
                 {
                     b.Navigation("Comments");
@@ -222,6 +280,11 @@ namespace Blog.Migrations
                     b.Navigation("Posts");
                 });
 
+            modelBuilder.Entity("Blog.Model.Identity.Role", b =>
+                {
+                    b.Navigation("UserRoles");
+                });
+
             modelBuilder.Entity("Blog.Model.Identity.User", b =>
                 {
                     b.Navigation("Comments");
@@ -229,6 +292,8 @@ namespace Blog.Migrations
                     b.Navigation("Posts");
 
                     b.Navigation("Threads");
+
+                    b.Navigation("UserRoles");
                 });
 #pragma warning restore 612, 618
         }

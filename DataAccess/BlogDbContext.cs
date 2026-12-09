@@ -11,6 +11,8 @@ public class BlogDbContext : DbContext
     public DbSet<Thread> Threads { get; set; }
     public DbSet<Post> Posts { get; set; }
     public DbSet<Comment> Comments { get; set; }
+    public DbSet<Role> Roles { get; set; }
+    public DbSet<UserRole> UserRoles { get; set; }
 
     public BlogDbContext(DbContextOptions<BlogDbContext> opts): base(opts)
     {
@@ -23,6 +25,8 @@ public class BlogDbContext : DbContext
         CreatingUsers(modelBuilder);
         CreatingPosts(modelBuilder);
         CreatingComments(modelBuilder);
+        CreatingRoles(modelBuilder);
+        CreatingUserRoles(modelBuilder);
     }
 
     private void CreatingUsers(ModelBuilder modelBuilder)
@@ -37,9 +41,9 @@ public class BlogDbContext : DbContext
         userBuilder.Property(u => u.CreatedAt).HasPrecision(3).HasDefaultValueSql("SYSUTCDATETIME()");
         userBuilder.Property(u => u.DeletedAt).HasPrecision(3);
 
-        userBuilder.HasIndex(u => u.Email).IsUnique();
+        userBuilder.HasIndex(u => u.Email).IsUnique().HasFilter("[DeletedAt] IS NULL");
 
-        userBuilder.HasQueryFilter(u => u.DeletedAt == null);
+        userBuilder.HasQueryFilter("UserSoftDelete", u => u.DeletedAt == null);
     }
 
     private void CreatingThreads(ModelBuilder modelBuilder)
@@ -111,6 +115,31 @@ public class BlogDbContext : DbContext
         commentBuilder.HasIndex(c => c.PostId);
         commentBuilder.HasIndex(c => c.UserId);
 
-        commentBuilder.HasQueryFilter(c => c.DeletedAt == null && c.Post!.DeletedAt == null);
+        commentBuilder.HasQueryFilter(c => c.DeletedAt == null && c.Post!.DeletedAt == null && c.Post!.Thread!.DeletedAt == null);
+    }
+
+    private void CreatingRoles(ModelBuilder modelBuilder)
+    {
+        var rolesBuilder = modelBuilder.Entity<Role>();
+
+        rolesBuilder.HasKey(r => r.Id);
+
+        rolesBuilder.Property(r => r.Name).HasMaxLength(50).IsRequired();
+        rolesBuilder.Property(r => r.Description).HasMaxLength(300);
+
+        rolesBuilder.HasIndex(r => r.Name).IsUnique();
+    }
+
+
+    private void CreatingUserRoles(ModelBuilder modelBuilder)
+    {
+        var userRolesBuilder = modelBuilder.Entity<UserRole>();
+
+        userRolesBuilder.HasKey(ur => new { ur.UserId, ur.RoleId });
+
+        userRolesBuilder.HasOne(ur => ur.User).WithMany(u => u.UserRoles).HasForeignKey(ur => ur.UserId);
+        userRolesBuilder.HasOne(ur => ur.Role).WithMany(r => r.UserRoles).HasForeignKey(ur => ur.RoleId);
+
+        userRolesBuilder.HasQueryFilter(ur => ur.User!.DeletedAt == null);
     }
 }

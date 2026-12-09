@@ -14,5 +14,5 @@ public class User
     public List<Thread>? Threads { get; set; }
     public List<Post>? Posts { get; set; }
     public List<Comment>? Comments { get; set; }
-
+    public List<UserRole>? UserRoles { get; set; }
 }

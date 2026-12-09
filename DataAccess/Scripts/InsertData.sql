@@ -1,5 +1,16 @@
+SET QUOTED_IDENTIFIER ON;
+
+
 USE [Blog]
 GO
+
+INSERT INTO [dbo].[Roles]
+    ([Id], [Name], [Description])
+VALUES
+    ('7f3a9c2e-4b81-4d6f-a5e3-91c0d8b274fa', N'Admin', NULL),
+    ('c248e5b1-9d07-4a3c-8f62-3be7a1590d4c', N'User',  NULL);
+GO
+
 
 INSERT INTO [dbo].[Users]
            ([Id]
@@ -30,6 +41,18 @@ INSERT INTO [dbo].[Users]
 			NULL,
 			SYSUTCDATETIME()
 		   )
+GO
+
+INSERT INTO [dbo].[UserRoles]
+    ([UserId], [RoleId])
+VALUES
+    -- Admin: Admin + User
+    ('291D240A-25F6-4959-A8A9-C3A86FD67818', '7f3a9c2e-4b81-4d6f-a5e3-91c0d8b274fa'),
+    ('291D240A-25F6-4959-A8A9-C3A86FD67818', 'c248e5b1-9d07-4a3c-8f62-3be7a1590d4c'),
+    -- JanK: User
+    ('F733D7C9-CED0-4B1F-804D-22D3A64B2984', 'c248e5b1-9d07-4a3c-8f62-3be7a1590d4c'),
+    -- MariaW: User
+    ('06078890-241D-49EE-923F-512EBB4B9442', 'c248e5b1-9d07-4a3c-8f62-3be7a1590d4c');
 GO
 
 INSERT INTO [dbo].[Threads]
