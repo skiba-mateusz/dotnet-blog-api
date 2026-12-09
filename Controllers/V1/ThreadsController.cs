@@ -32,7 +32,7 @@ namespace Blog.Controllers.V1
 
         [HttpGet(RouteNames.Thread.Get)]
         [ProducesResponseType(typeof(Thread), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Produces(MediaTypeNames.Application.Json)]
         public ActionResult<Thread> Get([FromRoute] Guid id)
         {
@@ -53,7 +53,7 @@ namespace Blog.Controllers.V1
         [HttpPut(RouteNames.Thread.Update)]
         [ProducesResponseType(typeof(Thread), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Produces(MediaTypeNames.Application.Json)]
         public async Task<ActionResult<Thread>> Update([FromRoute] Guid id, [FromBody] UpdateThreadRequest request)
         {
@@ -63,7 +63,7 @@ namespace Blog.Controllers.V1
 
         [HttpDelete(RouteNames.Thread.Delete)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult> Delete([FromRoute] Guid id)
         {
             await _service.Delete(id);

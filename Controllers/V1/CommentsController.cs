@@ -34,7 +34,7 @@ namespace Blog.Controllers.V1
 
         [HttpGet(RouteNames.Comment.Get)]
         [ProducesResponseType(typeof(Comment), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Produces(MediaTypeNames.Application.Json)]
         public ActionResult<Comment> Get([FromRoute] Guid id)
         {
@@ -45,6 +45,7 @@ namespace Blog.Controllers.V1
         [HttpPost(RouteNames.Comment.Create)]
         [ProducesResponseType(typeof(Comment), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Produces(MediaTypeNames.Application.Json)]
         public async Task<ActionResult<Comment>> Create([FromRoute] Guid postId, [FromBody] CreateCommentRequest request)
         {
@@ -55,7 +56,7 @@ namespace Blog.Controllers.V1
         [HttpPut(RouteNames.Comment.Update)]
         [ProducesResponseType(typeof(Comment), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Produces(MediaTypeNames.Application.Json)]
         public async Task<ActionResult<Comment>> Update([FromRoute] Guid id, [FromBody] UpdateCommentRequest request)
         {
@@ -65,7 +66,7 @@ namespace Blog.Controllers.V1
 
         [HttpDelete(RouteNames.Comment.Delete)]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult> Delete([FromRoute] Guid id)
         {
             await _service.Delete(id);
