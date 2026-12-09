@@ -22,6 +22,42 @@ namespace Blog.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Blog.Model.Forum.Comment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(3)
+                        .HasColumnType("datetime2(3)")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasPrecision(3)
+                        .HasColumnType("datetime2(3)");
+
+                    b.Property<Guid>("PostId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PostId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Comments");
+                });
+
             modelBuilder.Entity("Blog.Model.Forum.Post", b =>
                 {
                     b.Property<Guid>("Id")
@@ -127,6 +163,25 @@ namespace Blog.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Blog.Model.Forum.Comment", b =>
+                {
+                    b.HasOne("Blog.Model.Forum.Post", "Post")
+                        .WithMany("Comments")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Blog.Model.Identity.User", "User")
+                        .WithMany("Comments")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Blog.Model.Forum.Post", b =>
                 {
                     b.HasOne("Blog.Model.Forum.Thread", "Thread")
@@ -157,6 +212,11 @@ namespace Blog.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Blog.Model.Forum.Post", b =>
+                {
+                    b.Navigation("Comments");
+                });
+
             modelBuilder.Entity("Blog.Model.Forum.Thread", b =>
                 {
                     b.Navigation("Posts");
@@ -164,6 +224,8 @@ namespace Blog.Migrations
 
             modelBuilder.Entity("Blog.Model.Identity.User", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("Posts");
 
                     b.Navigation("Threads");

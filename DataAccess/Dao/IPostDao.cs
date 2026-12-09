@@ -8,4 +8,5 @@ public interface IPostDao
     public IQueryable<Post> List();
     public Task Create(Post post);
     public Task Update(Post post);
+    public bool Exists(Guid id);
 }

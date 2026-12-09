@@ -9,8 +9,8 @@ public class BlogDbContext : DbContext
 {
     public DbSet<User> Users { get; set; }
     public DbSet<Thread> Threads { get; set; }
-
     public DbSet<Post> Posts { get; set; }
+    public DbSet<Comment> Comments { get; set; }
 
     public BlogDbContext(DbContextOptions<BlogDbContext> opts): base(opts)
     {
@@ -22,6 +22,7 @@ public class BlogDbContext : DbContext
         CreatingThreads(modelBuilder);
         CreatingUsers(modelBuilder);
         CreatingPosts(modelBuilder);
+        CreatingComments(modelBuilder);
     }
 
     private void CreatingUsers(ModelBuilder modelBuilder)
@@ -85,5 +86,31 @@ public class BlogDbContext : DbContext
         postsBuilder.HasIndex(p => p.UserId);
 
         postsBuilder.HasQueryFilter(p => p.DeletedAt == null && p.Thread!.DeletedAt == null);
+    }
+
+    private void CreatingComments(ModelBuilder modelBuilder)
+    {
+        var commentBuilder = modelBuilder.Entity<Comment>();
+
+        commentBuilder.HasKey(c => c.Id);
+
+        commentBuilder.Property(c => c.Content).HasMaxLength(300).IsRequired();
+        commentBuilder.Property(c => c.CreatedAt).HasPrecision(3).HasDefaultValueSql("SYSUTCDATETIME()");
+        commentBuilder.Property(c => c.DeletedAt).HasPrecision(3);
+
+        commentBuilder.HasOne(c => c.Post)
+            .WithMany(p => p.Comments)
+            .HasForeignKey(c => c.PostId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        commentBuilder.HasOne(c => c.User)
+            .WithMany(u => u.Comments)
+            .HasForeignKey(c => c.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        commentBuilder.HasIndex(c => c.PostId);
+        commentBuilder.HasIndex(c => c.UserId);
+
+        commentBuilder.HasQueryFilter(c => c.DeletedAt == null && c.Post!.DeletedAt == null);
     }
 }

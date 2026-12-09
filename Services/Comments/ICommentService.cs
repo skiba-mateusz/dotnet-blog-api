@@ -1,0 +1,14 @@
+﻿using Blog.DataAccess.Dao;
+using Blog.Model.Forum;
+using Blog.Model.Forum.Dto;
+
+namespace Blog.Services.Comments;
+
+public interface ICommentService
+{
+    public IQueryable<Comment> List(Guid postId);
+    public Comment Get(Guid id);
+    public Task<Comment> Create(Guid postId, CreateCommentRequest request);
+    public Task<Comment> Update(Guid id, UpdateCommentRequest request);
+    public Task Delete(Guid id);
+}

@@ -12,4 +12,5 @@ public class Post
     public User? User { get; set; }
     public Guid ThreadId { get; set; }
     public Thread? Thread { get; set; }
+    public List<Comment>? Comments { get; set; }
 }

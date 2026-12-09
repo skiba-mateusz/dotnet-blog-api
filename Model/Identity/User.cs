@@ -13,4 +13,6 @@ public class User
     public DateTime CreatedAt { get; set; }
     public List<Thread>? Threads { get; set; }
     public List<Post>? Posts { get; set; }
+    public List<Comment>? Comments { get; set; }
+
 }

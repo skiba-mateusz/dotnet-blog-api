@@ -30,6 +30,11 @@ public class PostDao : IPostDao
         await _context.SaveChangesAsync();
     }
 
+    public bool Exists(Guid id)
+    {
+        return GetDbSet().Any(p => p.Id == id);
+    }
+
     private DbSet<Post> GetDbSet()
     {
         return _context.Posts;

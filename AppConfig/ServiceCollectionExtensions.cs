@@ -1,5 +1,6 @@
 ﻿using Blog.DataAccess;
 using Blog.DataAccess.Dao;
+using Blog.Services.Comments;
 using Blog.Services.Posts;
 using Blog.Services.Threads;
 using Microsoft.AspNetCore.OData;
@@ -23,6 +24,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddScoped<IThreadService, ThreadService>();
         services.AddScoped<IPostService, PostService>();
+        services.AddScoped<ICommentService, CommentService>();
 
         return services;
     }
@@ -36,7 +38,7 @@ public static class ServiceCollectionExtensions
         });
         services.AddScoped<IThreadDao, ThreadDao>();
         services.AddScoped<IPostDao, PostDao>();
-
+        services.AddScoped<ICommentDao, CommentDao>();
 
         return services;
     }

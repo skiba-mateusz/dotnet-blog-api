@@ -49,7 +49,7 @@ public class PostService : IPostService
         {
             Id = Guid.NewGuid(),
             Content = request.Content,
-            UserId = Guid.Parse("F733D7C9-CED0-4B1F-804D-22D3A64B2984"),
+            UserId = Guid.Parse("F733D7C9-CED0-4B1F-804D-22D3A64B2984"), // TODO: change
             DeletedAt = null,
             CreatedAt = DateTime.UtcNow,
             ThreadId = threadId
