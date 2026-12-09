@@ -17,15 +17,15 @@ public class CommentDao : ICommentDao
         return GetDbSet();
     }
 
-    public async Task Create(Comment post)
+    public async Task Create(Comment comment)
     {
-        GetDbSet().Add(post);
+        GetDbSet().Add(comment);
         await _context.SaveChangesAsync();
     }
 
-    public async Task Update(Comment post)
+    public async Task Update(Comment comment)
     {
-        GetDbSet().Update(post);
+        GetDbSet().Update(comment);
         await _context.SaveChangesAsync();
     }
 

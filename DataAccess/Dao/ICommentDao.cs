@@ -5,6 +5,6 @@ namespace Blog.DataAccess.Dao;
 public interface ICommentDao
 {
     public IQueryable<Comment> List();
-    public Task Create(Comment post);
-    public Task Update(Comment post);
+    public Task Create(Comment comment);
+    public Task Update(Comment comment);
 }
