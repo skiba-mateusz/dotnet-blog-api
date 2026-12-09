@@ -33,7 +33,7 @@ public static class RouteNames
 
     public static class Comment
     {
-        private const string PostPrefix = Base + "Post" + PostIdSelector + "/Comments";
+        private const string PostPrefix = Base + "Posts" + PostIdSelector + "/Comments";
         private const string Prefix = Base + "Comments";
         public const string List = PostPrefix;
         public const string Get = Prefix + IdSelector;
