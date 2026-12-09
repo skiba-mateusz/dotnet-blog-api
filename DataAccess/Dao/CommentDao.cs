@@ -29,7 +29,7 @@ public class CommentDao : ICommentDao
         await _context.SaveChangesAsync();
     }
 
-    public DbSet<Comment> GetDbSet()
+    private DbSet<Comment> GetDbSet()
     {
         return _context.Comments;
     }
