@@ -46,7 +46,7 @@ public class UserDao : IUserDao
 
     public async Task Update(User user)
     {
-        GetDbSet().Add(user);
+        GetDbSet().Update(user);
         await _context.SaveChangesAsync();
     }
 

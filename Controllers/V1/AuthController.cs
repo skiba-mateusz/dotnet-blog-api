@@ -1,4 +1,5 @@
 ﻿using Blog.AppConfig.Versions.V1;
+using Blog.Model.Identity.Dto.Requests;
 using Blog.Model.Identity.Dto.Responses;
 using Blog.Services.Identity;
 using Microsoft.AspNetCore.Authorization;

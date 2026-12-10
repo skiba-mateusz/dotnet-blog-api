@@ -39,6 +39,16 @@ public static class RouteNames
         public const string Delete = Prefix + IdSelector;
     }
 
+    public static class User
+    {
+        private const string Prefix = Base + "Users";
+        public const string List = Prefix;
+        public const string GetProfile = Prefix + IdSelector + "/Profile";
+        public const string Me = Prefix + "/Me";
+        public const string Update = Prefix + IdSelector;
+        public const string Delete = Prefix + IdSelector;
+    }
+
     public static class Auth
     {
         private const string Prefix = Base + "Auth";

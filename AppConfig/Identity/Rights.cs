@@ -28,4 +28,14 @@ public static class Rights
         public const string Delete = "comment.Delete";
         public const string Update = "comment.Update";
     }
+
+    public static class User
+    {
+        public const string List = "user.list";
+        public const string GetProfile = "user.getProfile";
+        public const string Me = "user.me";
+        public const string Create = "user.Create";
+        public const string Delete = "user.Delete";
+        public const string Update = "user.Update";
+    }
 }

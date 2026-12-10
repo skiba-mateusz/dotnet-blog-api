@@ -29,6 +29,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IThreadService, ThreadService>();
         services.AddScoped<IPostService, PostService>();
         services.AddScoped<ICommentService, CommentService>();
+        services.AddScoped<IUserService, UserService>();
         services.AddScoped<IJwtService, JwtService>();
         services.AddScoped<IHashService, HashService>();
 

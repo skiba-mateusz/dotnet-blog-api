@@ -6,6 +6,7 @@ using Blog.AppConfig.Identity;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Blog.Model.Identity.Dto.Requests;
 
 namespace Blog.Services.Identity;
 
