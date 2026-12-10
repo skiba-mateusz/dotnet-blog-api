@@ -11,7 +11,6 @@ VALUES
     ('c248e5b1-9d07-4a3c-8f62-3be7a1590d4c', N'User',  NULL);
 GO
 
-
 INSERT INTO [dbo].[Users]
            ([Id]
            ,[Username]

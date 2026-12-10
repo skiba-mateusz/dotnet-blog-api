@@ -2,11 +2,13 @@ using Blog.AppConfig;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddAuthentication(builder.Configuration);
 builder.Services.AddBlogControllers();
 
 builder.Services.AddOpenApi(options =>
 {
     options.AddOperationTransformer<EnableODataQueryFilter>();
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
 });
 
 builder.Services.AddOpenApi();

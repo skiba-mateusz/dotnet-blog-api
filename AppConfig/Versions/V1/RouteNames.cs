@@ -7,7 +7,6 @@ public static class RouteNames
     private const string ThreadIdSelector = "/{threadId:guid}";
     private const string PostIdSelector = "/{postId:guid}";
 
-
     public static class Thread
     {
         private const string Prefix = Base + "Threads";
@@ -16,7 +15,6 @@ public static class RouteNames
         public const string Create = Prefix;
         public const string Update = Prefix + IdSelector;
         public const string Delete = Prefix + IdSelector;
-
     }
 
     public static class Post
@@ -28,7 +26,6 @@ public static class RouteNames
         public const string Create = ThreadPrefix;
         public const string Update = Prefix + IdSelector;
         public const string Delete = Prefix + IdSelector;
-
     }
 
     public static class Comment
@@ -40,6 +37,11 @@ public static class RouteNames
         public const string Create = PostPrefix;
         public const string Update = Prefix + IdSelector;
         public const string Delete = Prefix + IdSelector;
+    }
 
+    public static class Auth
+    {
+        private const string Prefix = Base + "Auth";
+        public const string Login = Prefix + "/Login";
     }
 }
