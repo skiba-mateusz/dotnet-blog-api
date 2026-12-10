@@ -60,9 +60,14 @@ public class PostService : IPostService
         return post;
     }
 
-    public async Task<Post> Update(Guid id, UpdatePostRequest request)
+    public async Task<Post> Update(Guid id, Guid userId, UpdatePostRequest request)
     {
         var existing = Get(id);
+        if (existing.UserId != userId)
+        {
+            throw new ForbiddenException("You can update only your own threads");
+        }
+
         existing.Content = request.Content;
 
         await _postDao.Update(existing);
@@ -70,9 +75,14 @@ public class PostService : IPostService
         return existing;
     }
 
-    public async Task Delete(Guid id)
+    public async Task Delete(Guid id, Guid userId, bool isAdmin)
     {
         var existing = Get(id);
+        if(existing.UserId != userId && !isAdmin)
+        {
+            throw new ForbiddenException("You can only delete your own posts");
+        }
+
         existing.DeletedAt = DateTime.UtcNow;
 
         await _postDao.Update(existing);

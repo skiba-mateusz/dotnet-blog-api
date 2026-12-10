@@ -62,22 +62,24 @@ public class CommentsController : ControllerBase
     [HttpPut(RouteNames.Comment.Update)]
     [ProducesResponseType(typeof(Comment), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [Produces(MediaTypeNames.Application.Json)]
     [RightsAuthorize(Rights.Comment.Update)]
     public async Task<ActionResult<Comment>> Update([FromRoute] Guid id, [FromBody] UpdateCommentRequest request)
     {
-        var comment = await _service.Update(id, request);
+        var comment = await _service.Update(id, User.GetUserId(), request);
         return Ok(comment);
     }
 
     [HttpDelete(RouteNames.Comment.Delete)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [RightsAuthorize(Rights.Comment.Delete)]
     public async Task<ActionResult> Delete([FromRoute] Guid id)
     {
-        await _service.Delete(id);
+        await _service.Delete(id, User.GetUserId(), User.IsAdmin());
         return NoContent();
     }
 }

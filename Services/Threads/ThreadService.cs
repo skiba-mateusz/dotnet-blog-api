@@ -31,13 +31,13 @@ public class ThreadService : IThreadService
     }
 
 
-    public async Task<Thread> Create(CreateThreadRequest request)
+    public async Task<Thread> Create(Guid userId, CreateThreadRequest request)
     {
         var thread = new Thread
         {
             Id = Guid.NewGuid(),
             Title = request.Title,
-            UserId = Guid.Parse("F733D7C9-CED0-4B1F-804D-22D3A64B2984"),
+            UserId = userId,
             DeletedAt = null,
             CreatedAt = DateTime.UtcNow
         };
@@ -47,9 +47,14 @@ public class ThreadService : IThreadService
         return thread;
     }
 
-    public async Task<Thread> Update(Guid id, UpdateThreadRequest request)
+    public async Task<Thread> Update(Guid id, Guid userId, UpdateThreadRequest request)
     {
         var existing = Get(id);
+        if(existing.UserId != userId)
+        {
+            throw new ForbiddenException("You can update only your own threads");
+        }
+
         existing.Title = request.Title;
 
         await _dao.Update(existing);
@@ -57,9 +62,14 @@ public class ThreadService : IThreadService
         return existing;
     }
 
-    public async Task Delete(Guid id)
+    public async Task Delete(Guid id, Guid userId, bool isAdmin)
     {
         var existing = Get(id);
+        if(existing.UserId != userId && !isAdmin)
+        {
+            throw new ForbiddenException("You can only delete your own threads");
+        }
+
         existing.DeletedAt = DateTime.UtcNow;
 
         await _dao.Update(existing);

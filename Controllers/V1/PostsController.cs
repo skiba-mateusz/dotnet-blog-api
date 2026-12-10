@@ -61,22 +61,24 @@ public class PostsController : ControllerBase
     [HttpPut(RouteNames.Post.Update)]
     [ProducesResponseType(typeof(Post), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [Produces(MediaTypeNames.Application.Json)]
     [RightsAuthorize(Rights.Post.Update)]
     public async Task<ActionResult<Post>> Update([FromRoute] Guid id, [FromBody] UpdatePostRequest request)
     {
-        var post = await _service.Update(id, request);
+        var post = await _service.Update(id, User.GetUserId(), request);
         return Ok(post);
     }
 
     [HttpDelete(RouteNames.Post.Delete)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [RightsAuthorize(Rights.Post.Delete)]
     public async Task<ActionResult> Delete([FromRoute] Guid id)
     {
-        await _service.Delete(id);
+        await _service.Delete(id, User.GetUserId(), User.IsAdmin());
         return NoContent();
     }
 }

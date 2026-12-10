@@ -9,6 +9,6 @@ public interface IPostService
     public IQueryable<Post> List(Guid threadId);
     public Post Get(Guid id);
     public Task<Post> Create(Guid threadId, CreatePostRequest request);
-    public Task<Post> Update(Guid id, UpdatePostRequest request);
-    public Task Delete(Guid id);
+    public Task<Post> Update(Guid id, Guid userId, UpdatePostRequest request);
+    public Task Delete(Guid id, Guid userId, bool isAdmin);
 }

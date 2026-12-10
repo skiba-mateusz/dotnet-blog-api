@@ -2,6 +2,7 @@
 using Blog.Exceptions;
 using Blog.Model.Forum;
 using Blog.Model.Forum.Dto;
+using Blog.Model.Identity;
 
 namespace Blog.Services.Comments;
 
@@ -56,9 +57,14 @@ public class CommentService : ICommentService
         return comment;
     }
 
-    public async Task<Comment> Update(Guid id, UpdateCommentRequest request)
+    public async Task<Comment> Update(Guid id, Guid userId, UpdateCommentRequest request)
     {
         var existing = Get(id);
+        if (existing.UserId != userId)
+        {
+            throw new ForbiddenException("You can update only your own comments");
+        }
+
         existing.Content = request.Content;
 
         await _commentDao.Update(existing);
@@ -66,9 +72,14 @@ public class CommentService : ICommentService
         return existing;
     }
 
-    public async Task Delete(Guid id)
+    public async Task Delete(Guid id, Guid userId, bool isAdmin)
     {
         var existing = Get(id);
+        if (existing.UserId != userId && !isAdmin)
+        {
+            throw new ForbiddenException("You can only delete your own comments");
+        }
+
         existing.DeletedAt = DateTime.UtcNow;
 
         await _commentDao.Update(existing);

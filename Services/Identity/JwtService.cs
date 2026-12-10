@@ -76,7 +76,7 @@ public class JwtService : IJwtService
 
         var claims = new List<Claim>
         {
-            new Claim(JwtRegisteredClaimNames.Name, user.Email)
+            new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString())
         };
 
         if (user.UserRoles != null)

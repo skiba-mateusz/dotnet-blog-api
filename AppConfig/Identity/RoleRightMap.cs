@@ -7,9 +7,9 @@ public class RoleRightMap
         { Roles.Admin, new List<string> { Rights.Thread.Delete, Rights.Post.Delete, Rights.Comment.Delete } },
         { Roles.User, 
             new List<string> { 
-                Rights.Thread.List, Rights.Thread.Get, Rights.Thread.Create, Rights.Thread.Update,
-                Rights.Post.List, Rights.Post.Get, Rights.Post.Create, Rights.Post.Update,
-                Rights.Comment.List, Rights.Comment.Get, Rights.Comment.Create, Rights.Comment.Update,
+                Rights.Thread.List, Rights.Thread.Get, Rights.Thread.Create, Rights.Thread.Update, Rights.Thread.Delete,
+                Rights.Post.List, Rights.Post.Get, Rights.Post.Create, Rights.Post.Update, Rights.Post.Delete,
+                Rights.Comment.List, Rights.Comment.Get, Rights.Comment.Create, Rights.Comment.Update, Rights.Comment.Delete,
             }
         },
     };

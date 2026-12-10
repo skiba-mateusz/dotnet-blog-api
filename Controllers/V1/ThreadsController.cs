@@ -52,29 +52,31 @@ public class ThreadsController : ControllerBase
     [RightsAuthorize(Rights.Thread.Create)]
     public async Task<ActionResult<Thread>> Create([FromBody] CreateThreadRequest request)
     {
-        var thread = await _service.Create(request);
+        var thread = await _service.Create(User.GetUserId(), request);
         return CreatedAtAction(nameof(Get), new { id = thread.Id }, thread);
     }
 
     [HttpPut(RouteNames.Thread.Update)]
     [ProducesResponseType(typeof(Thread), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [Produces(MediaTypeNames.Application.Json)]
     [RightsAuthorize(Rights.Thread.Update)]
     public async Task<ActionResult<Thread>> Update([FromRoute] Guid id, [FromBody] UpdateThreadRequest request)
     {
-        var thread = await _service.Update(id, request);
+        var thread = await _service.Update(id, User.GetUserId(), request);
         return Ok(thread);
     }
 
     [HttpDelete(RouteNames.Thread.Delete)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [RightsAuthorize(Rights.Thread.Delete)]
     public async Task<ActionResult> Delete([FromRoute] Guid id)
     {
-        await _service.Delete(id);
+        await _service.Delete(id, User.GetUserId(), User.IsAdmin());
         return NoContent();
     }
 }

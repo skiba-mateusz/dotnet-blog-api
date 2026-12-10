@@ -9,6 +9,6 @@ public interface ICommentService
     public IQueryable<Comment> List(Guid postId);
     public Comment Get(Guid id);
     public Task<Comment> Create(Guid postId, CreateCommentRequest request);
-    public Task<Comment> Update(Guid id, UpdateCommentRequest request);
-    public Task Delete(Guid id);
+    public Task<Comment> Update(Guid id, Guid userId, UpdateCommentRequest request);
+    public Task Delete(Guid id, Guid userId, bool isAdmin);
 }
