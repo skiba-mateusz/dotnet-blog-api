@@ -21,6 +21,7 @@ public static class ServiceCollectionExtensions
             int top = 10;
             options.EnableQueryFeatures(top);
         });
+        services.AddHttpContextAccessor();
         return services;
     }
 
