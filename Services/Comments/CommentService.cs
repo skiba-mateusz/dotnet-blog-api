@@ -35,7 +35,7 @@ public class CommentService : ICommentService
         return comment;
     }
 
-    public async Task<Comment> Create(Guid postId, CreateCommentRequest request)
+    public async Task<Comment> Create(Guid postId, Guid userId, CreateCommentRequest request)
     {
         if (!_postDao.Exists(postId))
         {
@@ -48,7 +48,7 @@ public class CommentService : ICommentService
             Content = request.Content,
             DeletedAt = null,
             CreatedAt = DateTime.UtcNow,
-            UserId = Guid.Parse("F733D7C9-CED0-4B1F-804D-22D3A64B2984"), // TODO: change
+            UserId = userId,
             PostId = postId
         };
 

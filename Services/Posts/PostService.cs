@@ -38,7 +38,7 @@ public class PostService : IPostService
     }
 
 
-    public async Task<Post> Create(Guid threadId, CreatePostRequest request)
+    public async Task<Post> Create(Guid threadId, Guid userId, CreatePostRequest request)
     {
         if (!_threadDao.Exists(threadId))
         {
@@ -49,7 +49,7 @@ public class PostService : IPostService
         {
             Id = Guid.NewGuid(),
             Content = request.Content,
-            UserId = Guid.Parse("F733D7C9-CED0-4B1F-804D-22D3A64B2984"), // TODO: change
+            UserId = userId,
             DeletedAt = null,
             CreatedAt = DateTime.UtcNow,
             ThreadId = threadId
@@ -65,7 +65,7 @@ public class PostService : IPostService
         var existing = Get(id);
         if (existing.UserId != userId)
         {
-            throw new ForbiddenException("You can update only your own threads");
+            throw new ForbiddenException("You can update only your own posts");
         }
 
         existing.Content = request.Content;

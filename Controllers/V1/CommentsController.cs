@@ -55,7 +55,7 @@ public class CommentsController : ControllerBase
     [RightsAuthorize(Rights.Comment.Create)]
     public async Task<ActionResult<Comment>> Create([FromRoute] Guid postId, [FromBody] CreateCommentRequest request)
     {
-        var comment = await _service.Create(postId, request);
+        var comment = await _service.Create(postId, User.GetUserId(), request);
         return CreatedAtAction(nameof(Get), new { id = comment.Id }, comment);
     }
 

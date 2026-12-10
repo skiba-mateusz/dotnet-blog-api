@@ -54,7 +54,7 @@ public class PostsController : ControllerBase
     [RightsAuthorize(Rights.Post.Create)]
     public async Task<ActionResult<Post>> Create([FromRoute] Guid threadId, [FromBody] CreatePostRequest request)
     {
-        var post = await _service.Create(threadId, request);
+        var post = await _service.Create(threadId, User.GetUserId(), request);
         return CreatedAtAction(nameof(Get), new { id = post.Id }, post);
     }
 
