@@ -6,7 +6,7 @@ namespace Blog.Services.Identity;
 
 public interface IUserService
 {
-    public Task<UserResponse> Register(RegisterUserRequest request);
+    public Task<UserResponse> Register(IRegisterUserRequest request);
     public IQueryable<UserResponse> List();
     public UserResponse Get(Guid id);
     public UserProfileResponse GetProfile(Guid id);

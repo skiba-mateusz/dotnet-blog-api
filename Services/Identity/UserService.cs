@@ -18,7 +18,7 @@ public class UserService : IUserService
         _hashService = hashService;
     }
 
-    public async Task<UserResponse> Register(RegisterUserRequest request)
+    public async Task<UserResponse> Register(IRegisterUserRequest request)
     {
         var role = await _dao.GetRoleByName(Roles.User);
         if (role == null)
