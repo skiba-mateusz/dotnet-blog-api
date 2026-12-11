@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Blog.Model.V2.Identity.Dto.Requests;
 
-public class RegisterUserRequest : IRegisterUserRequest
+public class RegisterUserRequestV2 : IRegisterUserRequest
 {
     [Required] 
     [StringLength(50, MinimumLength = 3)]

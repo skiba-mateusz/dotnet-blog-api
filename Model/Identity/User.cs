@@ -10,8 +10,8 @@ public class User
     public Guid Id { get; set; }
     public required string Username { get; set; }
     public required string Email { get; set; }
-
-    public required string PasswordHash { get; set; }
+    [JsonIgnore, IgnoreDataMember]
+    public string PasswordHash { get; set; } = string.Empty;
     [JsonIgnore, IgnoreDataMember]
     public DateTime? BlockedUntil { get; set; }
     public DateTime? DeletedAt { get; set; }
