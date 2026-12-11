@@ -9,7 +9,8 @@ public class User
 {
     public Guid Id { get; set; }
     public required string Username { get; set; }
-    public required string Email { get; set; }
+    [JsonIgnore, IgnoreDataMember]
+    public string Email { get; set; } = string.Empty;
     [JsonIgnore, IgnoreDataMember]
     public string PasswordHash { get; set; } = string.Empty;
     [JsonIgnore, IgnoreDataMember]
