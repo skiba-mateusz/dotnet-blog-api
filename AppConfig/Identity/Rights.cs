@@ -18,6 +18,8 @@ public static class Rights
         public const string Create = "post.Create";
         public const string Delete = "post.Delete";
         public const string Update = "post.Update";
+        public const string Restore = "post.restore";
+
     }
 
     public static class Comment
@@ -37,5 +39,6 @@ public static class Rights
         public const string Create = "user.Create";
         public const string Delete = "user.Delete";
         public const string Update = "user.Update";
+        public const string Block = "user.block";
     }
 }

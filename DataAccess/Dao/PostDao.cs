@@ -35,6 +35,11 @@ public class PostDao : IPostDao
         return GetDbSet().Any(p => p.Id == id);
     }
 
+    public async Task<Post?> GetByIdWithDeleted(Guid id)
+    {
+        return await GetDbSet().IgnoreQueryFilters().FirstOrDefaultAsync(p => p.Id == id);
+    }
+
     private DbSet<Post> GetDbSet()
     {
         return _context.Posts;

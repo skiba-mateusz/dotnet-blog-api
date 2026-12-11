@@ -87,4 +87,22 @@ public class PostService : IPostService
 
         await _postDao.Update(existing);
     }
+
+    public async Task Restore(Guid id)
+    {
+        var post = await _postDao.GetByIdWithDeleted(id);
+        if (post == null || post.DeletedAt == null)
+        {
+            throw new NotFoundException("Deleted post not found");
+        }
+
+        if (!_threadDao.Exists(post.ThreadId))
+        {
+            throw new NotFoundException("Thread not found");
+        }
+
+        post.DeletedAt = null;
+
+        await _postDao.Update(post);
+    }
 }

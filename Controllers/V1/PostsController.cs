@@ -81,4 +81,15 @@ public class PostsController : ControllerBase
         await _service.Delete(id, User.GetUserId(), User.IsAdmin());
         return NoContent();
     }
+
+    [HttpPost(RouteNames.Post.Restore)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [RightsAuthorize(Rights.Post.Restore)]
+    public async Task<IActionResult> Restore([FromRoute] Guid id)
+    {
+        await _service.Restore(id);
+        return NoContent();
+    }
 }

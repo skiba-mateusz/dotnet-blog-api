@@ -9,4 +9,5 @@ public interface IPostDao
     public Task Create(Post post);
     public Task Update(Post post);
     public bool Exists(Guid id);
+    public Task<Post?> GetByIdWithDeleted(Guid id);
 }

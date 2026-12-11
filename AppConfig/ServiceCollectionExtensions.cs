@@ -1,4 +1,5 @@
-﻿using Blog.DataAccess;
+﻿using Blog.AppConfig.Identity;
+using Blog.DataAccess;
 using Blog.DataAccess.Dao;
 using Blog.Services.Comments;
 using Blog.Services.Identity;
@@ -79,6 +80,26 @@ public static class ServiceCollectionExtensions
                 ValidateIssuerSigningKey = true
             };
             options.TokenValidationParameters = tokenValidParam;
+
+            options.Events = new JwtBearerEvents
+            {
+                OnTokenValidated = async context =>
+                {
+                    var db = context.HttpContext.RequestServices.GetRequiredService<BlogDbContext>();
+                    var userId = context.Principal!.GetUserId();
+                    var now = DateTime.UtcNow;
+
+                    var isActive = await db.Users.AnyAsync(u =>
+                        u.Id == userId &&
+                        u.DeletedAt == null &&
+                        (u.BlockedUntil == null || u.BlockedUntil <= now));
+
+                    if (!isActive)
+                    {
+                        context.Fail("Account deleted or blocked");
+                    }
+                }
+            };
         });
 
         services.AddAuthorization();

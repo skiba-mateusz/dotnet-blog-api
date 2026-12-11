@@ -40,6 +40,7 @@ public class BlogDbContext : DbContext
         userBuilder.Property(u => u.PasswordHash).HasMaxLength(255).IsRequired();
         userBuilder.Property(u => u.CreatedAt).HasPrecision(3).HasDefaultValueSql("SYSUTCDATETIME()");
         userBuilder.Property(u => u.DeletedAt).HasPrecision(3);
+        userBuilder.Property(u => u.BlockedUntil).HasPrecision(3);
 
         userBuilder.HasIndex(u => u.Email).IsUnique().HasFilter("[DeletedAt] IS NULL");
     }

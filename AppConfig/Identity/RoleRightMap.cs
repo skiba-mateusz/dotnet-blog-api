@@ -1,10 +1,12 @@
-﻿namespace Blog.AppConfig.Identity;
+﻿using Blog.Model.Forum;
+
+namespace Blog.AppConfig.Identity;
 
 public class RoleRightMap
 {
     private static Dictionary<string, List<string>> _roleRightsMap = new Dictionary<string, List<string>>
     {
-        { Roles.Admin, new List<string> { Rights.User.List } },
+        { Roles.Admin, new List<string> { Rights.User.List, Rights.Post.Restore, Rights.User.Block } },
         { Roles.User,
             new List<string> {
                 Rights.Thread.List, Rights.Thread.Get, Rights.Thread.Create, Rights.Thread.Update, Rights.Thread.Delete,

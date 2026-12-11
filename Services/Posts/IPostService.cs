@@ -11,4 +11,5 @@ public interface IPostService
     public Task<Post> Create(Guid threadId, Guid userId, CreatePostRequest request);
     public Task<Post> Update(Guid id, Guid userId, UpdatePostRequest request);
     public Task Delete(Guid id, Guid userId, bool isAdmin);
+    public Task Restore(Guid id);
 }

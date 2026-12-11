@@ -46,6 +46,11 @@ public class JwtService : IJwtService
             return null;
         }
 
+        if(user.BlockedUntil > DateTime.UtcNow)
+        {
+            return null;
+        }
+
         int expireSeconds;
         var token = GenerateToken(user, out expireSeconds);
 

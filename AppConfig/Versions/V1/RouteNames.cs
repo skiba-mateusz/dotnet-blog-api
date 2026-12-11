@@ -26,6 +26,8 @@ public static class RouteNames
         public const string Create = ThreadPrefix;
         public const string Update = Prefix + IdSelector;
         public const string Delete = Prefix + IdSelector;
+        public const string Restore = Prefix + IdSelector + "/Restore";
+
     }
 
     public static class Comment
@@ -47,6 +49,8 @@ public static class RouteNames
         public const string Me = Prefix + "/Me";
         public const string Update = Prefix + IdSelector;
         public const string Delete = Prefix + IdSelector;
+        public const string Block = Prefix + IdSelector + "/Block";
+        public const string Unblock = Prefix + IdSelector + "/Unblock";
     }
 
     public static class Auth

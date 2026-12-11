@@ -139,4 +139,34 @@ public class UserService : IUserService
 
         await _dao.Update(existing);
     }
+
+    public async Task Block(Guid id, Guid userId, BlockUserRequest request)
+    {
+        if (id == userId)
+        {
+            throw new ForbiddenException("You can't block your own account");
+        }
+
+        var user = await GetActive(id);
+        user.BlockedUntil = DateTime.UtcNow.AddHours(request.Hours);
+
+        await _dao.Update(user);
+    }
+    public async Task Unblock(Guid id)
+    {
+        var user = await GetActive(id);
+        user.BlockedUntil = null;
+        await _dao.Update(user);
+    }
+
+    private async Task<User> GetActive(Guid id)
+    {
+        var user = await _dao.GetById(id);
+        if (user == null || user.DeletedAt != null)
+        {
+            throw new NotFoundException("User not found");
+        }
+
+        return user;
+    }
 }

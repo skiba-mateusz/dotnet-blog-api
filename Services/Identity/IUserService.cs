@@ -12,4 +12,7 @@ public interface IUserService
     public UserProfileResponse GetProfile(Guid id);
     public Task<UserResponse> Update(Guid id, Guid userId, bool isAdmin, UpdateUserRequest request);
     public Task Delete(Guid id, Guid userId, bool isAdmin);
+    public Task Block(Guid id, Guid adminId, BlockUserRequest request);
+    public Task Unblock(Guid id);
+
 }

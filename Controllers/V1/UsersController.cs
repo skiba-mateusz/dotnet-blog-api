@@ -83,4 +83,26 @@ public class UsersController : ControllerBase
         await _service.Delete(id, User.GetUserId(), User.IsAdmin());
         return NoContent();
     }
+
+    [HttpPost(RouteNames.User.Block)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [RightsAuthorize(Rights.User.Block)]
+    public async Task<IActionResult> Block([FromRoute] Guid id, [FromBody] BlockUserRequest request)
+    {
+        await _service.Block(id, User.GetUserId(), request);
+        return NoContent();
+    }
+
+    [HttpPost(RouteNames.User.Unblock)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [RightsAuthorize(Rights.User.Block)]
+    public async Task<IActionResult> Unblock([FromRoute] Guid id)
+    {
+        await _service.Unblock(id);
+        return NoContent();
+    }
 }
