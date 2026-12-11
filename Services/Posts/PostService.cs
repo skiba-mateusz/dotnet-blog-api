@@ -1,7 +1,7 @@
 ﻿using Blog.DataAccess.Dao;
 using Blog.Exceptions;
 using Blog.Model.Forum;
-using Blog.Model.Forum.Dto;
+using Blog.Model.Forum.Dto.Requests;
 using Blog.Services.Posts;
 using Thread = Blog.Model.Forum.Thread;
 

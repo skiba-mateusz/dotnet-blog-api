@@ -1,7 +1,7 @@
 ﻿using Blog.AppConfig.Identity;
 using Blog.AppConfig.Versions.V1;
 using Blog.Exceptions;
-using Blog.Model.Forum.Dto;
+using Blog.Model.Forum.Dto.Requests;
 using Blog.Services.Threads;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

@@ -42,8 +42,6 @@ public class BlogDbContext : DbContext
         userBuilder.Property(u => u.DeletedAt).HasPrecision(3);
 
         userBuilder.HasIndex(u => u.Email).IsUnique().HasFilter("[DeletedAt] IS NULL");
-
-        userBuilder.HasQueryFilter("UserSoftDelete", u => u.DeletedAt == null);
     }
 
     private void CreatingThreads(ModelBuilder modelBuilder)

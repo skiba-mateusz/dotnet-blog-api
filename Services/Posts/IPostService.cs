@@ -1,5 +1,5 @@
 ﻿using Blog.Model.Forum;
-using Blog.Model.Forum.Dto;
+using Blog.Model.Forum.Dto.Requests;
 using Thread = Blog.Model.Forum.Thread;
 
 namespace Blog.Services.Posts;

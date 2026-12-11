@@ -1,6 +1,6 @@
 ﻿using Blog.DataAccess.Dao;
 using Blog.Model.Forum;
-using Blog.Model.Forum.Dto;
+using Blog.Model.Forum.Dto.Requests;
 
 namespace Blog.Services.Comments;
 

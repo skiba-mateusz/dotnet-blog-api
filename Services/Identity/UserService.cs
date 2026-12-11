@@ -99,7 +99,10 @@ public class UserService : IUserService
             throw new NotFoundException("User not found");
         }
 
+        existing.Username = $"deleted_{existing.Id:N}";
+        existing.Email = $"{existing.Id:N}@deleted.local";
         existing.DeletedAt = DateTime.UtcNow;
+        existing.PasswordHash = string.Empty;
 
         await _dao.Update(existing);
     }

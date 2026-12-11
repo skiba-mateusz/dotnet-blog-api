@@ -33,7 +33,7 @@ public class UserDao : IUserDao
         var user = GetDbSet()
             .Include(u => u.UserRoles)!
                 .ThenInclude(ur => ur.Role)
-            .FirstOrDefaultAsync(u => u.Email == email);
+            .FirstOrDefaultAsync(u => u.Email == email && u.DeletedAt == null);
 
         return user;
     }
