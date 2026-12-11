@@ -9,4 +9,5 @@ public interface IUserDao
     public Task<User?> GetByEmail(string email);
     public Task Create(User user);
     public Task Update(User user);
+    public Task<Role?> GetRoleByName(string name);
 }

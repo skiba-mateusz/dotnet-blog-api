@@ -50,6 +50,11 @@ public class UserDao : IUserDao
         await _context.SaveChangesAsync();
     }
 
+    public async Task<Role?> GetRoleByName(string name)
+    {
+        return await _context.Roles.FirstOrDefaultAsync(r => r.Name == name);
+    }
+
     private DbSet<User> GetDbSet()
     {
         return _context.Users;

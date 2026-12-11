@@ -1,4 +1,5 @@
-﻿using Blog.DataAccess.Dao;
+﻿using Blog.AppConfig.Identity;
+using Blog.DataAccess.Dao;
 using Blog.Exceptions;
 using Blog.Model.Identity;
 using Blog.Model.Identity.Dto.Requests;
@@ -9,10 +10,42 @@ namespace Blog.Services.Identity;
 public class UserService : IUserService
 {
     private readonly IUserDao _dao;
+    private readonly IHashService _hashService;
 
-    public UserService(IUserDao dao)
+    public UserService(IUserDao dao, IHashService hashService)
     {
         _dao = dao;
+        _hashService = hashService;
+    }
+
+    public async Task<UserResponse> Register(RegisterUserRequest request)
+    {
+        var role = await _dao.GetRoleByName(Roles.User);
+        if (role == null)
+        {
+            throw new BadRequestException("Default user role does not exist");
+        }
+
+        var id = Guid.NewGuid();
+        var user = new User
+        {
+            Id = id,
+            Username = request.Username,
+            Email = request.Email,
+            PasswordHash = _hashService.Hash(request.Password),
+            CreatedAt = DateTime.UtcNow,
+            UserRoles = new List<UserRole> { new() { RoleId = role.Id, UserId = id } }
+        };
+
+        await _dao.Create(user);
+
+        return new UserResponse
+        {
+            Id = user.Id,
+            Username = user.Username,
+            Email = user.Email,
+            CreatedAt = user.CreatedAt
+        };
     }
 
     public IQueryable<UserResponse> List()

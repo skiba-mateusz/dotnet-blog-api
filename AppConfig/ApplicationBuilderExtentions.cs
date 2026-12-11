@@ -12,6 +12,7 @@ public static class ApplicationBuilderExtentions
         var errorHandlingOptions = new ErrorHandlerOptions();
 
         errorHandlingOptions.ExceptionTypeMap.Add(typeof(NotFoundException), StatusCodes.Status404NotFound);
+        errorHandlingOptions.ExceptionTypeMap.Add(typeof(BadRequestException), StatusCodes.Status400BadRequest);
         errorHandlingOptions.ExceptionTypeMap.Add(typeof(ValidationException), StatusCodes.Status400BadRequest);
         errorHandlingOptions.ExceptionTypeMap.Add(typeof(ForbiddenException), StatusCodes.Status403Forbidden);
 
